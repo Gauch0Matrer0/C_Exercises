@@ -1,10 +1,12 @@
 #include <stdio.h>
+#include <math.h>
 
 int main(void){
   FILE* pF = fopen("text.txt", "r");
   char c;
-  int len = 0, count = 0, max = 0;
-  int store_len[250];
+  int count = 0;
+  float len = 0, max = 0;
+  float store_len[250];
 
   while((c = fgetc(pF)) != EOF){
     if(c != ' ' && c != '\t' && c != '\n'){
@@ -19,10 +21,26 @@ int main(void){
       len = 0;
     }
   }
-  int a = max / 10;
-  for (int i = 0; i < count; i++) {
-    printf("%d ", store_len[i] / a);
-  }
+  store_len[count] = '\0';
 
-  printf("%d\n",a);
+  float rate = 10/max;
+
+  /*for (int i = 0; store_len[i] != '\0'; i++) {
+    for (int j = 0; j <= round(rate * store_len[i]); j++) {
+      printf("▨");
+    }
+    printf("\n");
+  }*/ 
+  
+  for (int i = 10; i >= 1; i--) {
+    for (int j = 0; store_len[j] != '\0'; j++) {
+      if( store_len[j] < i) {
+        printf("  ");
+      }
+      else {
+        printf("# ");
+      }
+    }
+    printf("\n");
+  }
 }
